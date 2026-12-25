@@ -1,4 +1,10 @@
+[![Fjell File System · Python. Store Items in files.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-lib-fs.jpg)](https://getfjell.com/lib-fs.html?language=python)
+
+[Field guide](https://getfjell.com/lib-fs.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-lib-fs) · [Connections](https://getfjell.com/architecture.html?language=python#part-lib-fs) · [Playbook](https://github.com/fjellgrunn/python-lib-fs/blob/0fe32363c9d360e31f6ad09454b572d5aa213c83/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell lib-fs for Python
+
+> Persist Items as files. Create entry `0` twice under one parent, then under another. Only the second write under the first parent should fail.
 
 **Source preview · Python 3.11+ · Apache-2.0**
 
