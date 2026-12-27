@@ -1,14 +1,26 @@
-[![Fjell File System · Python. Store Items in files.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/python-lib-fs.jpg)](https://getfjell.com/lib-fs.html?language=python)
+# fjell-lib-fs · Python
 
-[Field guide](https://getfjell.com/lib-fs.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-lib-fs) · [Connections](https://getfjell.com/architecture.html?language=python#part-lib-fs) · [Playbook](https://github.com/fjellgrunn/python-lib-fs/blob/0fe32363c9d360e31f6ad09454b572d5aa213c83/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Store Items under typed key tokens in a local directory. Use the file store for individual operations and snapshot helpers for a complete export.
 
-# Fjell lib-fs for Python
+[Source preview 0.1.0a1](https://github.com/fjellgrunn/python-lib-fs/tree/0fe32363c9d360e31f6ad09454b572d5aa213c83) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Persist Items as files. Create entry `0` twice under one parent, then under another. Only the second write under the first parent should fail.
+## Map a key to a file
 
-**Source preview · Python 3.11+ · Apache-2.0**
+Select a private base directory. Store entry `0` under account `A` and the same local ID under `B`. Verify each file contains the expected key. Test interrupted writes, cooperating writers and the locking rules on your filesystem.
 
-Local JSON files with typed sharding, exclusive creates and cooperative writer locks.
+**Public API** · `FileStore`, `save_snapshot`
+
+## Install in an application
+
+Use Python 3.11 or later with Git. Run this in a virtual environment.
+
+```sh
+python -m pip install 'fjell-lib-fs @ git+https://github.com/fjellgrunn/python-lib-fs@0fe32363c9d360e31f6ad09454b572d5aa213c83'
+```
+
+[API reference](https://getfjell.com/lib-fs.html?language=python) · [Diagram](https://getfjell.com/diagrams.html?language=python#flow-lib-fs) · [Dependencies](https://getfjell.com/architecture.html?language=python#part-lib-fs)
+
+## Implementation details
 
 Hash the UTF-8 key token with SHA-256. The first two hex digits select a shard
 and the full digest names a JSON file. Reads verify the key inside the file.
@@ -31,7 +43,7 @@ one complete export without overwriting an earlier file.
 ## Component boundary
 
 - Python distribution `fjell-lib-fs` exposes `fjell_lib_fs`. See the [implementation](src/fjell_lib_fs/__init__.py) and [contract tests](tests).
-- Related Fjell dependencies in this language — [types](https://github.com/fjellgrunn/python-types) · [core](https://github.com/fjellgrunn/python-core) · [validation](https://github.com/fjellgrunn/python-validation)
+- Related libraries · [types](https://github.com/fjellgrunn/python-types) · [core](https://github.com/fjellgrunn/python-core) · [validation](https://github.com/fjellgrunn/python-validation)
 - The [component guide](https://getfjell.com/lib-fs.html) compares roles across languages. The [Python integration repository](https://github.com/fjellgrunn/python) assembles the components.
 - Use the checkout with Git available. Source dependencies, when present, use reviewed Git revisions. This preview has no package-registry release.
 
